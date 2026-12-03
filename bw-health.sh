@@ -68,7 +68,7 @@ esac
 
 # A release is a tag. This script fetches its files from the tag of its own version and uses each
 # one only if it matches the checksum below, so no run depends on whatever is on main.
-VERSION="1.2.0"
+VERSION="1.2.1"
 RELEASE_URL="https://raw.githubusercontent.com/nellirob92/bw-health/v$VERSION"
 BASE_URL="${BW_HEALTH_BASE_URL:-$RELEASE_URL}"
 FILES="bw_report.py bw_import_diff.py bw_dedupe.py fix_order.txt public_suffix_list.dat"
@@ -176,9 +176,17 @@ fail_login() {
 
 Sign-in did not complete. Nothing in your vault was changed.
 
-Check the email address and the master password. Nothing shows on the screen while you type, so
-check that Caps Lock is off. If Bitwarden asked for a code, use the newest one, because codes
-expire after a few minutes. Then run the same line again.
+Read the "Error:" line just above, then:
+
+  "session has timed out", or a code was asked for: the sign-in took too long. Open your email
+  first, use the newest code within a minute or two, then run the same line again.
+
+  "KDF config response ...": Bitwarden did not send back the sign-in settings for this email. This
+  is not a typing mistake. Wait about 30 minutes, then run the same line once. If it still fails,
+  sign in at vault.bitwarden.com in a browser first, then run it again.
+
+  Anything else: check the email address and the master password. Nothing shows on the screen while
+  you type, so check that Caps Lock is off. Then run the same line again.
 
 Still failing? Please stop after two tries and check your email and password by signing in at
 vault.bitwarden.com.
