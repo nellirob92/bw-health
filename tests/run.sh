@@ -978,6 +978,8 @@ expect "$WORK/pw-locked.log" 'did not unlock your Bitwarden vault' "a failed unl
 expect "$WORK/pw-locked.log" 'decryption operation failed' "the developer error is still shown, for whoever helps"
 expect "$WORK/pw-locked.log" 'stop after two tries' "a failed unlock tells people when to stop"
 expect "$WORK/pw-unauthenticated.log" 'Sign-in did not complete' "a failed first sign-in says so in plain words"
+expect "$WORK/pw-unauthenticated.log" 'KDF config response' "a failed first sign-in tells a Bitwarden-side KDF error from a typo"
+expect "$WORK/pw-unauthenticated.log" 'session has timed out' "a failed first sign-in tells an expired code from a typo"
 pass "a failed sign-in or unlock is explained in plain words"
 if HOME="$PW_HOME" BW_HEALTH_BASE_URL="file://$ROOT" BW_HEALTH_TTY="$WORK/tty-pw" FAKE_BW_STATUS=locked /bin/bash bw-health.sh dedupe pick apply 2 >"$WORK/pw-pick.log" 2>&1; then
   echo "FAIL the locked stand-in vault unlocked"; exit 1
